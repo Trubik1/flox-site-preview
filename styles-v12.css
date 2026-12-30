@@ -57,3 +57,13 @@
 
 /* Product photos remain true to their originals and the full portrait is available in the detail modal. */
 .card-media img{object-position:center 43%}.hero-image>a img{object-position:center 42%}.card-foot .price{font-size:clamp(14px,1.45vw,20px);line-height:1.15}.card-foot{flex-wrap:wrap;align-items:center}.card-foot .price{min-height:auto}.card h3{overflow-wrap:anywhere}.detail-photo img{object-fit:contain;background:#f8f4f0}@media(max-width:650px){.card-foot .price{font-size:14px}.card-foot .view{min-height:36px;flex:1}.card-foot{align-items:flex-start;flex-direction:column;gap:8px}.card-foot .view{width:100%}.card h3{font-size:17px}.hero-image>a img{object-position:center 38%}}
+
+/* V2 photo presentation: show the original composition, never crop a bouquet. */
+.card-media,.work>button,.hero-image,.story-image,.detail-photo{background:#f1ece6}
+#grid .card-media img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;background:#f1ece6}
+#worksGrid .work>button img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;background:#f1ece6}
+.hero-image>a img{object-fit:contain;object-position:center}
+.story-image img{aspect-ratio:4/5;object-fit:contain;object-position:center}
+.detail-photo img{width:100%;height:auto;max-height:72vh;min-height:0;object-fit:contain;object-position:center;background:#f1ece6}
+@media(min-width:651px){.hero{min-height:clamp(530px,47vw,650px)}.hero-image>a img{object-fit:contain}}
+@media(max-width:650px){.hero-image{aspect-ratio:4/4.5;min-height:0}.hero-image>a img{object-fit:contain;object-position:center}.detail-photo img{max-height:58dvh;aspect-ratio:auto;min-height:0}}

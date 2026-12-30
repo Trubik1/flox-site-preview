@@ -5,7 +5,7 @@ const server=window.FLOX_SERVER===true, seed=clone(window.SHOP), STORE='flox-uni
 let P=clone(seed), baseline=JSON.stringify(P), authenticated=false, configured=false, csrf=null, revision=0, editing=false, category='Все', sort='recommended', modal=null, busy=false, loadingPhoto=0, toastTimer;
 const textKeys=['brand','headline','sub','story','phone','address','hours','city','heroButton','heroContactButton','catalogTitle','catalogSubtitle','catalogEyebrow','catalogBannerTitle','catalogBannerText','worksTitle','worksSubtitle','worksEyebrow','storyTitle','storyEyebrow','storyPhotoLabel','storyButton','storyContactButton','contactTitle','contactSubtitle','contactEyebrow','contactButton','mapButton','reviewsTitle','reviewsEyebrow','footerText','orderButton'];
 const href=v=>{try{const u=new URL(String(v));if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}return null};
-const safePhoto=v=>typeof v==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:typeof v==='string'&&/^(?:assets\/)?[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|svg)$/i.test(v)?(v.startsWith('assets/')?v:'assets/'+v):'assets/placeholder.svg';
+const safePhoto=v=>typeof v==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:typeof v==='string'&&/^(?:assets\/)?[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|svg)$/i.test(v)?(v.startsWith('assets/')?v:'assets/'+v)+'?v=2':'assets/placeholder.svg';
 const tel=v=>{const s=String(v).replace(/[^+\d]/g,'');return /^\+?\d{7,15}$/.test(s)?'tel:'+s:'#contacts'};
 const money=p=>p.price==null||p.price===''?'Цена по запросу':new Intl.NumberFormat('ru-BY',{maximumFractionDigits:2}).format(Number(p.price))+' BYN';
 const isWork=p=>p.id.startsWith('work-');
