@@ -120,3 +120,89 @@ dialog.dialog:modal {
 #detailShare{display:block;margin:10px 0;padding:6px 0;background:transparent;border:0;text-align:left;color:var(--accent)}
 #detailShare:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #detailShare[hidden]{display:none}
+
+/* Flox: customer-facing photo and type treatment. Load after editor.css.
+   Images and stored media never change; curated gallery crops are preview-only. */
+:root { --ink:#101010; --muted:#101010; }
+#sub, .work figcaption, .detail-copy > p, .card-content > p:not(.editor-availability) { color:var(--ink); }
+body .hero-text > .eyebrow { display:none; }
+.brand { color:var(--ink); }
+.hero { min-height:0; border:0; }
+.hero-text { min-width:0; }
+.hero h1 { margin-top:0; }
+.hero-image {
+  min-height:0; min-width:0; aspect-ratio:auto; align-self:stretch;
+  display:grid; background:var(--tint);
+}
+.hero-image > a {
+  display:block; min-width:0; min-height:0;
+  position:relative; inset:auto; width:100%; height:auto;
+}
+.hero-image > a img {
+  display:block; width:100%; height:100%; min-height:0;
+  aspect-ratio:auto; object-fit:cover; object-position:50% 46%; background:transparent;
+}
+@media(min-width:651px) {
+  .hero { grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); }
+}
+@media(min-width:651px) and (max-width:820px) {
+  .hero-text { padding:24px; }
+  .hero-image { grid-row:auto; }
+  .hero h1 { font-size:clamp(35px,5.3vw,44px); }
+  .hero-facts { gap:12px; }
+  .hero-facts b { font-size:16px; }
+}
+@media(max-width:650px) {
+  .hero { grid-template-columns:minmax(0,1fr); }
+  .hero-image { grid-row:1; }
+  .hero-image > a img { height:auto; }
+}
+.card-media, .work>button, .story-image, .detail-photo { background:transparent; }
+#grid .card-media img, .story-image img {
+  display:block; width:100%; height:auto; aspect-ratio:var(--flox-photo-ratio,auto); object-fit:contain; background:transparent;
+}
+/* This portrait's upper quarter is sky and the facade, not the bouquet. */
+#grid .card-media img[src*="ig-DbFuJJatuNI"] {
+  aspect-ratio:4/5; object-fit:cover; object-position:center 83%;
+}
+#grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2.1vw,30px); align-items:start; }
+.card-content { padding:clamp(16px,2vw,24px); }
+.card .category { font-size:12px; }
+.card p { font-size:15px; }
+.card h3 { font-size:clamp(23px,2.3vw,33px); line-height:1.22; text-wrap:pretty; }
+.card-foot { align-items:center; }
+.card-foot .view { min-height:44px; }
+#worksGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2.1vw,30px); align-items:start; }
+.work { border:0; }
+#worksGrid .work>button { width:100%; overflow:hidden; background:transparent; }
+#worksGrid .work>button img {
+  display:block; width:100%; height:auto; background:transparent;
+  aspect-ratio:var(--flox-photo-ratio,auto); object-fit:contain; object-position:center;
+}
+/* Only these four original photos have been art-directed. An owner upload
+   keeps its original composition rather than inheriting another photo's crop. */
+#worksGrid .work>button img:is([src*="work-01."],[src*="work-03."],[src*="work-05."],[src*="ig-DbaBs7Wt-bX."]) {
+  aspect-ratio:1/1; object-fit:cover; object-position:50% 37%;
+}
+#worksGrid .work>button img[src*="work-01."] { transform:scale(1.09); transform-origin:50% 49%; }
+#worksGrid .work>button img[src*="work-05."] { transform:scale(1.10); transform-origin:50% 45%; }
+#worksGrid .work>button img[src*="work-03."] { object-position:50% 26%; }
+.work figcaption { font-size:clamp(15px,1.3vw,18px); padding:14px 16px; }
+.detail-photo { align-self:center; display:grid; place-items:center; }
+.detail-photo img {
+  display:block; width:auto; max-width:100%; height:auto; max-height:72dvh;
+  min-height:0; aspect-ratio:auto; object-fit:contain; background:transparent;
+}
+@media(max-width:650px) {
+  #grid, #worksGrid { grid-template-columns:minmax(0,1fr); gap:22px; }
+  .card { border-radius:16px; }
+  .card-content { padding:14px 16px 16px; }
+  .card h3 { font-size:clamp(24px,6.2vw,30px); margin:5px 0 7px; }
+  .card .category { font-size:12px; }
+  .card-content > p:not(.editor-availability) { display:block; margin-bottom:13px; font-size:14px; }
+  .card-foot { flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+  .card-foot .price { font-size:17px; }
+  .card-foot .view { flex:0 1 auto; width:auto; padding-inline:15px; }
+  .work figcaption { padding:12px 14px; }
+  .detail-photo img { max-height:58dvh; }
+}

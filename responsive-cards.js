@@ -7,9 +7,9 @@ window.applyFloxCardResponsive = (img, fullUrl, kind) => {
  const entry=photos.get(path); if(!entry) return false;
  const suffix=fullUrl.slice(path.length), sources=new Map(entry.variants.map(([w,s])=>[w,s+suffix]));
  if(!sources.has(entry.width)) sources.set(entry.width, fullUrl);
- img.width=entry.width; img.height=entry.height;
+ img.width=entry.width; img.height=entry.height; img.style.setProperty('--flox-photo-ratio',entry.width+' / '+entry.height);
  // 'auto' matches the real lazy-image layout where supported, including zoom.
- img.sizes='auto, (max-width: 650px) calc((100vw - 33px) / 2), (max-width: 900px) calc((100vw - 64px) / 3), '+(kind==='work'?'(max-width:1284px) calc((100vw - 109px) / 4), 294px':'(max-width:1284px) calc((100vw - 108px) / 3), 392px');
+ img.sizes='auto, (max-width:650px) calc(100vw - 24px), (max-width:1284px) calc((100vw - 94px) / 2), 596px';
  img.srcset=[...sources].sort((a,b)=>a[0]-b[0]).map(([w,s])=>s+' '+w+'w').join(', ');
  // Visual fallback if a derivative is missing; try the unchanged master first.
  img.onerror=()=>{img.onerror=()=>{img.onerror=null;img.src='assets/placeholder.svg'};img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=fullUrl;};
